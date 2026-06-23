@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Xandor Pay Exchange — AI‑DeFi платформа и глобальная сеть криптообменников</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-alt: #0b0d12;
+      --panel: #07090f;
+      --panel-soft: #0d1017;
+      --border-soft: #1e232f;
+      --border-strong: #2e3648;
+      --accent: #e2b76b;
+      --accent-soft: #9fd5ff;
+      --text: #f4f5f7;
+      --muted: #9ea4b4;
+      --muted-soft: #6b7280;
+      --danger: #f97070;
+      --success: #6ad09f;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-soft: 0 24px 70px rgba(0,0,0,0.75);
+      --shadow-subtle: 0 14px 40px rgba(15,23,42,0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #141621 0, transparent 55%),
+        radial-gradient(circle at 90% 0%, #161827 0, transparent 55%),
+        linear-gradient(to bottom, #050608, #020309 50%, #050608 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 14px 64px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 28px 18px 80px;
+      }
+    }
+
+    /* TOP STRIP */
+
+    .top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at 0 0, rgba(226,183,107,0.12), transparent 52%), rgba(7,9,15,0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.85);
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .top-strip {
+        border-radius: 999px;
+        padding: 10px 18px;
+        margin-bottom: 26px;
+      }
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-mark {
+      min-width: 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 0, #fefce8 0, #e2b76b 38%, #111827 100%);
+      position: relative;
+      box-shadow: 0 0 0 1px rgba(15,23,42,1), 0 14px 26px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(8,47,73,0.9);
+      box-shadow: inset 0 0 18px rgba(15,23,42,0.9);
+      opacity: 0.9;
+    }
+
+    .top-name-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .top-name {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .top-subtitle {
+      font-size: 10px;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    .top-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .top-right {
+        justify-content: flex-end;
+        gap: 10px;
+      }
+    }
+
+    .top-pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(156,163,175,0.6);
+      background: rgba(7,9,15,0.98);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .top-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(74,222,128,0.8);
+    }
+
+    /* HERO */
+
+    .hero {
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background:
+        radial-gradient(circle at 0 0, rgba(148,163,184,0.16), transparent 52%),
+        radial-gradient(circle at 100% 0, rgba(148,163,184,0.14), transparent 52%),
+        linear-gradient(135deg, #05070d, #020308 56%, #05070d 100%);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 16px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 920px) {
+      .hero {
+        border-radius: var(--radius-lg);
+        padding: 24px 22px 20px;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        gap: 26px;
+        margin-bottom: 34px;
+      }
+    }
+
+    .hero-title {
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: clamp(26px, 4.2vw, 38px);
+      }
+    }
+
+    .hero-title span.main {
+      color: var(--text);
+    }
+
+    .hero-title span.accent {
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-tagline {
+        font-size: 13px;
+        max-width: 540px;
+        margin-bottom: 16px;
+      }
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-meta {
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+    }
+
+    .hero-badge {
+      font-size: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.55);
+      background: rgba(7,9,15,0.97);
+      color: var(--muted);
+      padding: 5px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge-mark {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, var(--accent-soft), #0369a1);
+      box-shadow: 0 0 10px rgba(56,189,248,0.7);
+    }
+
+    /* HERO PANEL */
+
+    .hero-panel {
+      border-radius: 14px;
+      background: radial-gradient(circle at 0 0, rgba(148,163,184,0.16), transparent 60%), rgba(5,7,12,0.97);
+      border: 1px solid rgba(31,41,55,0.95);
+      padding: 10px 10px 10px;
+      box-shadow: var(--shadow-subtle);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-panel {
+        border-radius: 18px;
+        padding: 14px 14px 12px;
+      }
+    }
+
+    .hero-panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: center;
+      font-size: 10px;
+    }
+
+    .hero-panel-label {
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--muted-soft);
+    }
+
+    .hero-panel-metric {
+      color: var(--muted);
+    }
+
+    .hero-panel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-panel-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .hero-metric-card {
+      border-radius: 10px;
+      border: 1px solid rgba(55,65,81,0.95);
+      background: linear-gradient(145deg, #020308, #05070f);
+      padding: 7px 7px 6px;
+      min-height: 56px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-metric-card {
+        border-radius: 12px;
+        padding: 8px 9px 7px;
+        min-height: 62px;
+      }
+    }
+
+    .metric-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-soft);
+      margin-bottom: 3px;
+    }
+
+    .metric-value {
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .metric-note {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .hero-flow {
+      border-radius: 10px;
+      border: 1px dashed rgba(75,85,99,0.9);
+      padding: 7px 8px;
+      background: rgba(7,10,16,0.98);
+      font-size: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-flow {
+        border-radius: 12px;
+        padding: 8px 10px;
+      }
+    }
+
+    .hero-flow-title {
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted-soft);
+      margin-bottom: 5px;
+    }
+
+    .hero-flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hero-flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.95);
+      background: rgba(3,7,18,0.98);
+      color: var(--muted);
+    }
+
+    .hero-flow-badge {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,1);
+      background: radial-gradient(circle at 30% 0, #fef9c3, var(--accent));
+      color: #0b0b10;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(145deg, #05070d, #05060a);
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        border-radius: var(--radius-lg);
+        margin-bottom: 28px;
+      }
+    }
+
+    .section-header {
+      padding: 12px 14px 8px;
+      border-bottom: 1px solid rgba(31,41,55,0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        padding: 14px 20px 10px;
+        gap: 12px;
+      }
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 16px;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 768px) {
+      .section-subtitle {
+        font-size: 13px;
+        max-width: 620px;
+      }
+    }
+
+    .section-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(7,9,15,0.96);
+      color: var(--muted-soft);
+      white-space: nowrap;
+    }
+
+    .section-body {
+      padding: 10px 14px 12px;
+    }
+
+    @media (min-width: 768px) {
+      .section-body {
+        padding: 14px 20px 16px;
+      }
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .cols-2 {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+    }
+
+    /* LIST */
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .list {
+        gap: 10px;
+      }
+    }
+
+    .list-item {
+      border-radius: 12px;
+      border: 1px solid rgba(55,65,81,0.95);
+      background: radial-gradient(circle at 0 0, rgba(31,41,55,0.5), rgba(7,9,15,0.98));
+      padding: 8px 9px 7px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .list-item {
+        border-radius: var(--radius-md);
+        padding: 9px 11px 8px;
+        gap: 10px;
+      }
+    }
+
+    .list-symbol {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--accent);
+      background: radial-gradient(circle at 30% 0, rgba(250,250,249,0.98), rgba(15,23,42,0.98));
+    }
+
+    @media (min-width: 768px) {
+      .list-symbol {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+      }
+    }
+
+    .list-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .list-title {
+        font-size: 13px;
+      }
+    }
+
+    .list-text {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 768px) {
+      .list-text {
+        font-size: 12px;
+      }
+    }
+
+    .chips {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip {
+      font-size: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.95);
+      background: rgba(7,11,19,0.96);
+      color: var(--muted-soft);
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+
+    /* TABLE */
+
+    .table-shell {
+      border-radius: 12px;
+      border: 1px solid rgba(55,65,81,0.95);
+      overflow: auto;
+      background: rgba(3,7,18,0.98);
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      min-width: 280px;
+    }
+
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(31,41,55,0.95);
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--muted-soft);
+      background: rgba(15,23,42,0.98);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px dashed rgba(55,65,81,0.95);
+      background: rgba(3,7,18,0.96);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      margin-top: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(31,41,55,0.95);
+      background: radial-gradient(circle at 0 0, rgba(226,232,240,0.08), transparent 50%), #05070d;
+      box-shadow: var(--shadow-subtle);
+      padding: 12px 14px 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 720px) {
+      .footer {
+        padding: 14px 18px 14px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 16px;
+        font-size: 12px;
+      }
+    }
+
+    .footer-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+      color: var(--muted-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- TOP STRIP -->
+    <header class="top-strip">
+      <div class="top-left">
+        <div class="logo-mark"></div>
+        <div class="top-name-block">
+          <div class="top-name">Xandor Pay Exchange</div>
+          <div class="top-subtitle">
+            AI‑DeFi платформа и глобальная сеть криптообменников · Dubai, UAE
+          </div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="top-pill">
+          <span class="top-dot"></span>
+          Institutional‑grade infrastructure
+        </div>
+        <div class="top-pill">
+          AI liquidity · DeFi core · OTC network
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">
+          <span class="main">Xandor Pay Exchange —</span><br/>
+          <span class="accent">AI‑DeFi платформа и глобальная сеть криптообменников</span>
+        </h1>
+        <p class="hero-tagline">
+          Регулируемая крипто‑инфраструктура с центром в Дубае: онлайн‑биржа и платёжный шлюз Xandor Pay, 
+          собственный DeFi‑и AI‑движок, токен XDR и сеть физических OTC‑обменников по миру — 
+          для бизнеса и пользователей, которым важны легальность, скорость и предсказуемость.
+        </p>
+
+        <div class="hero-meta">
+          <div class="hero-badge">
+            <span class="hero-badge-mark"></span>
+            Dubai · VARA‑friendly юрисдикция
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-mark"></span>
+            XDR — utility &amp; DeFi токен экосистемы
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-mark"></span>
+            Онлайн‑биржа + платёжный gateway
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-mark"></span>
+            Глобальная сеть физических OTC‑точек
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="hero-panel-top">
+          <div class="hero-panel-label">Сводка ядра</div>
+          <div class="hero-panel-metric">Stage: Dubai launch · 2026</div>
+        </div>
+
+        <div class="hero-panel-grid">
+          <div class="hero-metric-card">
+            <div class="metric-label">Роль XDR</div>
+            <div class="metric-value">Комиссии · стейкинг · ликвидность</div>
+            <div class="metric-note">
+              Функциональный токен для оплаты услуг, мотивации партнёров и DeFi‑пулов.
+            </div>
+          </div>
+          <div class="hero-metric-card">
+            <div class="metric-label">Инфраструктура</div>
+            <div class="metric-value">Биржа + Xandor Pay</div>
+            <div class="metric-note">
+              Web‑платформа, мобильное приложение, Telegram‑интерфейсы и API.
+            </div>
+          </div>
+          <div class="hero-metric-card">
+            <div class="metric-label">Офлайн‑сеть</div>
+            <div class="metric-value">OTC криптообменники</div>
+            <div class="metric-note">
+              Физические точки под единым брендом и стандартами KYC/AML.
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-flow">
+          <div class="hero-flow-title">Поток ценности Xandor Pay Exchange</div>
+          <div class="hero-flow-steps">
+            <div class="hero-flow-step">
+              <span class="hero-flow-badge">1</span> Клиент → Xandor Pay (web / app / Telegram)
+            </div>
+            <div class="hero-flow-step">
+              <span class="hero-flow-badge">2</span> AI‑ядро → распределение ликвидности (биржа / DeFi / OTC)
+            </div>
+            <div class="hero-flow-step">
+              <span class="hero-flow-badge">3</span> XDR → комиссии, стейкинг, мотивация партнёров
+            </div>
+            <div class="hero-flow-step">
+              <span class="hero-flow-badge">4</span> Клиент получает фиат или крипту онлайн / офлайн
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 1: VISION -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-heading">
+          <div class="section-title">Стратегическое видение</div>
+          <div class="section-subtitle">
+            Xandor Pay Exchange — это “институциональный слой” между миром цифровых активов и реальной экономикой, 
+            соединяющий DeFi‑решения, AI‑управление потоками и сеть физических OTC‑обменников под юрисдикцией ОАЭ.
+          </div>
+        </div>
+        <div class="section-tag">Vision · Dubai AI‑DeFi Hub</div>
+      </div>
+      <div class="section-body cols-2">
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-symbol">01</div>
+            <div>
+              <div class="list-title">Юрисдикционный центр в ОАЭ</div>
+              <div class="list-text">
+                Базирование в Дубае с получением лицензий поставщика услуг виртуальных активов (VASP) 
+                и соблюдением требований регуляторов, включая AML/KYC и международные стандарты для криптобирж и OTC‑операций.
+              </div>
+              <div class="chips">
+                <span class="chip">VARA / SCA</span>
+                <span class="chip">DMCC / DIFC / ADGM</span>
+                <span class="chip">VASP‑лицензирование</span>
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">02</div>
+            <div>
+              <div class="list-title">Онлайн‑ядро: биржа + платёжная платформа</div>
+              <div class="list-text">
+                Регулируемая онлайн‑биржа и платёжный шлюз Xandor Pay обеспечивают 
+                крипто‑ и фиат‑доступ, приём платежей и on/off‑ramp для бизнеса и розничных клиентов.
+              </div>
+              <div class="chips">
+                <span class="chip">Spot &amp; OTC</span>
+                <span class="chip">Crypto ↔ Fiat</span>
+                <span class="chip">Business‑интеграции</span>
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">03</div>
+            <div>
+              <div class="list-title">Глобальная сеть физических OTC‑точек</div>
+              <div class="list-text">
+                Масштабируемая сеть лицензируемых офлайн‑обменников в ключевых городах, 
+                работающих по единым стандартам бренда, сервис‑модели и риск‑политики Xandor Pay Exchange.
+              </div>
+              <div class="chips">
+                <span class="chip">Франшизная модель</span>
+                <span class="chip">Локальные операторы</span>
+                <span class="chip">Единые стандарты</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-symbol">04</div>
+            <div>
+              <div class="list-title">XDR как экономическое ядро</div>
+              <div class="list-text">
+                Токен XDR служит топливом для экосистемы: комиссии, стейкинг, 
+                пулы ликвидности, мотивация сетевых партнёров и программы лояльности для ключевых клиентов.
+              </div>
+              <div class="chips">
+                <span class="chip">Комиссии в XDR</span>
+                <span class="chip">Staking &amp; LP</span>
+                <span class="chip">Партнёрские стимулы</span>
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">05</div>
+            <div>
+              <div class="list-title">AI‑управление ликвидностью и риском</div>
+              <div class="list-text">
+                AI‑модуль анализирует спрос по регионам и активам, управляет распределением ликвидности между биржей, 
+                DeFi‑пулами и офлайн‑точками, и поддерживает риск‑скоринг транзакций и клиентов.
+              </div>
+              <div class="chips">
+                <span class="chip">Liquidity routing</span>
+                <span class="chip">Demand forecasting</span>
+                <span class="chip">Risk scoring</span>
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">06</div>
+            <div>
+              <div class="list-title">Фокус на бизнесе и рознице</div>
+              <div class="list-text">
+                Платёжные решения для предпринимателей и компаний, которые принимают криптовалюту и фиат, 
+                и удобный вход для розничных клиентов через web, мобильное приложение, Telegram и физические точки.
+              </div>
+              <div class="chips">
+                <span class="chip">SMB / Enterprise</span>
+                <span class="chip">Retail‑клиенты</span>
+                <span class="chip">Telegram‑экосистема</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRODUCT ARCHITECTURE -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-heading">
+          <div class="section-title">Продуктовая архитектура</div>
+          <div class="section-subtitle">
+            Четыре взаимосвязанных слоя — биржа, платёжная платформа, сеть физических OTC‑обменников и AI‑DeFi‑ядро — 
+            работают как единая инфраструктура с XDR в центре.
+          </div>
+        </div>
+        <div class="section-tag">Product · Technology</div>
+      </div>
+      <div class="section-body cols-2">
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-symbol">A</div>
+            <div>
+              <div class="list-title">Онлайн‑биржа Xandor Pay Exchange</div>
+              <div class="list-text">
+                Спотовые пары, P2P/OTC‑модуль под лицензией VASP, 
+                on/off‑ramp для основных валют и стабильных монет, API для интеграций с внешними сервисами и партнёрами.
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">B</div>
+            <div>
+              <div class="list-title">Платёжный шлюз Xandor Pay</div>
+              <div class="list-text">
+                Приём крипто‑ и фиат‑платежей для бизнеса, web‑виджеты и API, 
+                мобильное приложение и Telegram‑интерфейсы, выставление счетов и рекуррентные платежи с автоматической конверсией.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-symbol">C</div>
+            <div>
+              <div class="list-title">Физические OTC‑обменники</div>
+              <div class="list-text">
+                Лицензируемые точки обмена в ключевых странах: 
+                наличный и безналичный фиат, криптовалюты и stablecoins, единые стандарты KYC/AML и безопасности, 
+                прозрачная партнёрская модель дохода.
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">D</div>
+            <div>
+              <div class="list-title">AI‑DeFi‑ядро</div>
+              <div class="list-text">
+                Аналитика потоков между биржей, DeFi‑пулами и офлайн‑сетью, 
+                алгоритмическое управление ликвидностью, 
+                оптимизация спредов и комиссий, контроль рисков и аномалий.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <p class="note">
+          Архитектура Xandor Pay Exchange изначально проектируется под институциональные требования: 
+          разделение ролей юридических лиц, независимый комплаенс‑контур, аудитируемая инфраструктура и масштабируемая модель сети офлайн‑точек.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PARTNERS & INVESTORS -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-heading">
+          <div class="section-title">Партнёры и инвесторы</div>
+          <div class="section-subtitle">
+            Проект ориентирован на стратегические партнёрства с юридическими, банковскими и технологическими игроками, 
+            а также на долгосрочных инвесторов в капитал и токеномиксу XDR.
+          </div>
+        </div>
+        <div class="section-tag">Partnership · Capital</div>
+      </div>
+      <div class="section-body cols-2">
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-symbol">P1</div>
+            <div>
+              <div class="list-title">Юридические и комплаенс‑партнёры</div>
+              <div class="list-text">
+                Консалтинг по выбору свободной зоны ОАЭ, лицензированию VASP, 
+                настройке AML/KYC, Travel Rule и регуляторной отчётности, 
+                а также по выходу на новые юрисдикции для OTC‑сетей.
+              </div>
+            </div>
+          </li>
+          <li class="list-item">
+            <div class="list-symbol">P2</div>
+            <div>
+              <div class="list-title">Партнёры по офлайн‑сетям</div>
+              <div class="list-text">
+                Локальные операторы обменников и финансовых сервисов, 
+                запускающие точки под брендом Xandor Pay Exchange с единой IT‑платформой, 
+                маркетинговой поддержкой и токенной мотивацией через XDR.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div>
+          <div class="table-shell">
+            <table>
+              <tr>
+                <th>Тип партнёра / инвестора</th>
+                <th>Роль в экосистеме</th>
+              </tr>
+              <tr>
+                <td>Инвестиционный фонд / family office</td>
+                <td>Капитал для лицензирования, IT‑инфраструктуры и развёртывания сети OTC‑точек с участием в equity и/или XDR.</td>
+              </tr>
+              <tr>
+                <td>Юридическая фирма ОАЭ</td>
+                <td>Проектирование структуры, лицензии VARA/DMCC/DIFC/ADGM, сопровождение комплаенса и риск‑политики.</td>
+              </tr>
+              <tr>
+                <td>Банковский / платёжный партнёр</td>
+                <td>Фиатные расчёты, корпоративные счета, интеграция локальных платёжных систем и карт.</td>
+              </tr>
+              <tr>
+                <td>Технологический партнёр</td>
+                <td>Совместная разработка AI‑моделей, DeFi‑модулей, интеграций с Web3‑протоколами и экосистемой бизнеса.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer">
+      <div>
+        <div class="footer-title">Контакт для партнёров и инвесторов</div>
+        <div>
+          Xandor Pay Exchange · Dubai, UAE<br/>
+          Формат: стратегические партнёрства, частные и институциональные инвесторы, 
+          профильные игроки рынка цифровых активов и финансовых сервисов.
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Предлагаемые следующие шаги</div>
+        <div>
+          · Совместный legal &amp; compliance review в ОАЭ<br/>
+          · Проработка токеномики XDR и модели дохода сети OTC‑точек<br/>
+          · Пилотный запуск: онлайн‑ядро + 1–3 физические OTC‑офиса в ключевых локациях.
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
